@@ -1,1 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Galiya Bloushi</title>
+<meta name="description" content="Find me everywhere. Checkmate.">
+<meta name="theme-color" content="#0c0716">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230c0716'/%3E%3Ctext x='50' y='76' font-size='72' text-anchor='middle' fill='%23a78bfa'%3E%E2%99%9A%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Mono:wght@400;700&display=swap">
+<style>
+/* Layout: single centered column of link "squares" over a dim purple chessboard, glitch title on top */
+:root {
+  color-scheme: dark;
+  --sq-dark: #0c0716;
+  --sq-light: #1a0f30;
+  --card: #0b0714;
+  --line: #7c3aed;
+  --line-soft: #4c1d95;
+  --glow: #a78bfa;
+  --text: #f3eefe;
+  --muted: #b9a7e6;
+  --pink: #ff2bd6;
+  --cyan: #2be3ff;
+  --font-display: "Archivo Black", "Arial Black", Impact, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+html { background: var(--sq-dark); }
+body {
+  background-color: var(--sq-dark);
+  background-image: conic-gradient(var(--sq-light) 25%, var(--sq-dark) 0 50%, var(--sq-light) 0 75%, var(--sq-dark) 0);
+  background-size: 128px 128px;
+  background-attachment: fixed;
+  color: var(--text);
+  font-family: var(--font-mono);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+body::after { /* vignette so the board fades toward the edges */
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background: radial-gradient(ellipse at 50% 35%, transparent 30%, rgba(5,2,10,.75) 100%);
+}
 
+/* faded pieces scattered on the board */
+.ghosts { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+.ghosts span {
+  position: absolute; color: #3b2470; opacity: .7;
+  font-size: clamp(48px, 9vw, 84px); line-height: 1;
+  animation: drift 9s ease-in-out infinite;
+}
+@keyframes drift { 50% { transform: translateY(-10px) rotate(-3deg); } }
+
+.wrap {
+  position: relative; z-index: 1;
+  max-width: 520px; margin: 0 auto;
+  padding-block: 52px 36px;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; align-items: center; gap: 26px;
+}
+
+.crown {
+  font-size: 50px; line-height: 1; color: var(--glow);
+  text-shadow: 0 0 18px rgba(167,139,250,.9), 0 0 42px rgba(124,58,237,.6);
+  animation: pulse 3s ease-in-out infinite;
+}
+@keyframes pulse { 50% { text-shadow: 0 0 8px rgba(167,139,250,.6), 0 0 22px rgba(124,58,237,.4); } }
+
+header { text-align: center; display: flex; flex-direction: column; gap: 18px; align-items: center; }
+
+/* glitch title */
+.glitch {
+  position: relative; margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(40px, 12.5vw, 80px);
+  line-height: .95; letter-spacing: .01em; text-transform: uppercase;
+  color: var(--text);
+  text-shadow: 3px 0 var(--pink), -3px 0 var(--cyan);
+  text-wrap: balance;
+}
+.glitch::before, .glitch::after {
+  content: attr(data-text);
+  position: absolute; inset: 0;
+  overflow: hidden;
+}
+.glitch::before { color: var(--pink); transform: translateX(4px); clip-path: inset(0 0 60% 0); animation: g1 2.6s infinite steps(1); mix-blend-mode: screen; }
+.glitch::after  { color: var(--cyan); transform: translateX(-4px); clip-path: inset(55% 0 0 0); animation: g2 3.1s infinite steps(1); mix-blend-mode: screen; }
+@keyframes g1 {
+  0%   { clip-path: inset(10% 0 70% 0); transform: translateX(5px); }
+  20%  { clip-path: inset(40% 0 35% 0); transform: translateX(-6px); }
+  40%  { clip-path: inset(75% 0 5% 0);  transform: translateX(3px); }
+  60%  { clip-path: inset(20% 0 60% 0); transform: translateX(-2px); }
+  80%  { clip-path: inset(55% 0 25% 0); transform: translateX(7px); }
+  100% { clip-path: inset(0 0 90% 0);   transform: translateX(0); }
+}
+@keyframes g2 {
+  0%   { clip-path: inset(65% 0 10% 0); transform: translateX(-5px); }
+  25%  { clip-path: inset(15% 0 70% 0); transform: translateX(6px); }
+  50%  { clip-path: inset(45% 0 40% 0); transform: translateX(-3px); }
+  75%  { clip-path: inset(80% 0 2% 0);  transform: translateX(4px); }
+  100% { clip-path: inset(30% 0 55% 0); transform: translateX(0); }
+}
+
+.tagline { margin: 0; color: var(--muted); font-size: clamp(14px, 3.8vw, 17px); letter-spacing: .08em; }
+
+/* links */
+.links { list-style: none; margin: 4px 0 0; padding: 0 6px 6px 0; width: 100%; display: flex; flex-direction: column; gap: 18px; }
+.link {
+  display: flex; align-items: center; gap: 16px;
+  padding: 14px 16px 14px 14px;
+  background: var(--card);
+  border: 2px solid var(--line);
+  box-shadow: 6px 6px 0 var(--line-soft);
+  color: var(--text); text-decoration: none;
+  transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+}
+.link:hover, .link:focus-visible {
+  transform: translate(-3px, -3px);
+  box-shadow: 9px 9px 0 var(--line), 0 0 28px rgba(124,58,237,.45);
+  border-color: var(--glow);
+  outline: none;
+}
+.link:active { transform: translate(4px, 4px); box-shadow: 2px 2px 0 var(--line-soft); }
+.piece { /* each icon sits on its own board square */
+  flex: 0 0 auto; width: 52px; height: 52px;
+  display: grid; place-items: center;
+  font-size: 30px; line-height: 1; color: var(--glow);
+  background: var(--sq-light);
+  border: 2px solid var(--line-soft);
+  text-shadow: 0 0 10px rgba(167,139,250,.6);
+  transition: background .15s ease, color .15s ease;
+}
+.link:hover .piece, .link:focus-visible .piece { background: var(--line); color: var(--text); }
+.meta { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.name { font-weight: 700; font-size: 17px; letter-spacing: .04em; }
+.handle { color: var(--muted); font-size: 14px; overflow-wrap: anywhere; }
+.move { /* the chess move this piece "plays" */
+  flex: 0 0 auto; display: flex; flex-direction: column; align-items: flex-end; gap: 2px;
+  color: var(--glow); font-size: 13px; font-weight: 700; letter-spacing: .06em;
+}
+.move .arrow { font-size: 18px; line-height: 1; color: var(--muted); transition: transform .15s ease; }
+.link:hover .arrow, .link:focus-visible .arrow { transform: translate(2px, -2px); color: var(--text); }
+@media (max-width: 600px) {
+  .ghosts span { font-size: 44px; opacity: .45; }
+  body { background-size: 96px 96px; }
+}
+
+footer { margin-top: 26px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.mate {
+  font-family: var(--font-display); font-size: clamp(30px, 9vw, 44px);
+  color: var(--line); letter-spacing: .04em;
+  text-shadow: 2px 0 var(--pink), -2px 0 var(--cyan), 0 0 18px rgba(124,58,237,.7);
+}
+.pawns { display: flex; gap: 14px; color: var(--glow); font-size: 26px; opacity: .85; }
+
+@media (prefers-reduced-motion: reduce) {
+  .glitch::before, .glitch::after, .ghosts span, .crown { animation: none; }
+  .link { transition: none; }
+}
+</style>
+</head>
+<body>
+<div class="ghosts" aria-hidden="true">
+  <span style="top:8%;left:6%">&#9820;&#xFE0E;</span>
+  <span style="top:14%;right:7%;animation-delay:-3s">&#9822;&#xFE0E;</span>
+  <span style="top:44%;left:3%;animation-delay:-5s">&#9819;&#xFE0E;</span>
+  <span style="top:58%;right:3%;animation-delay:-2s">&#9821;&#xFE0E;</span>
+  <span style="bottom:10%;left:10%;animation-delay:-6s">&#9822;&#xFE0E;</span>
+  <span style="bottom:6%;right:12%;animation-delay:-4s">&#9820;&#xFE0E;</span>
+</div>
+
+<main class="wrap">
+  <div class="crown" aria-hidden="true">&#9818;&#xFE0E;</div>
+  <header>
+    <h1 class="glitch" id="title"></h1>
+    <p class="tagline" id="tagline"></p>
+  </header>
+
+  <ul class="links" id="links"></ul>
+
+  <footer aria-hidden="true">
+    <div class="mate">CHECKMATE</div>
+    <div class="pawns">&#9823;&#xFE0E; &#9823;&#xFE0E; &#9823;&#xFE0E; &#9823;&#xFE0E; &#9823;&#xFE0E;</div>
+  </footer>
+</main>
+
+<script>
+// ===== عدّل معلوماتك هنا =====
+const PROFILE = {
+  name: "Galiya Bloushi",
+  tagline: "Find me everywhere. Checkmate."
+};
+
+// piece: king ♚ queen ♛ rook ♜ bishop ♝ knight ♞ pawn ♟
+const LINKS = [
+  { platform: "TikTok",    handle: "@gm.424",         url: "https://www.tiktok.com/@gm.424", piece: "♛", move: "Qh5" },
+  { platform: "LinkedIn",  handle: "Galiya Bloushi",  url: "https://www.linkedin.com/search/results/all/?keywords=Galiya%20Bloushi", piece: "♞", move: "Nf3" },
+  { platform: "Chess.com", handle: "bloushi_9",       url: "https://www.chess.com/member/bloushi_9", piece: "♜", move: "Rd1" },
+  { platform: "X",         handle: "@GaliyaBloushi",  url: "https://x.com/GaliyaBloushi", piece: "♝", move: "Bc4" }
+];
+// =============================
+
+const title = document.getElementById("title");
+title.textContent = PROFILE.name;
+title.dataset.text = PROFILE.name;
+document.getElementById("tagline").textContent = PROFILE.tagline;
+
+const list = document.getElementById("links");
+for (const l of LINKS) {
+  const li = document.createElement("li");
+  const a = document.createElement("a");
+  a.className = "link";
+  a.href = l.url;
+  a.target = "_blank";
+  a.rel = "noopener";
+  a.innerHTML = '<span class="piece" aria-hidden="true"></span><span class="meta"><span class="name"></span><span class="handle"></span></span><span class="move" aria-hidden="true"><span class="san"></span><span class="arrow">↗</span></span>';
+  a.querySelector(".piece").textContent = l.piece + "︎";
+  a.querySelector(".name").textContent = l.platform;
+  a.querySelector(".handle").textContent = l.handle;
+  a.querySelector(".san").textContent = l.move || "";
+  li.appendChild(a);
+  list.appendChild(li);
+}
+</script>
+</body>
+</html>
